@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khoảnh khắc đặc biệt ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #1e1b18;
+            --paper: #f4ece1;
+            --ink: #2c2c2c;
+            --gold: #d4af37;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #3d2b1f 0%, #1a120b 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; color: white;
+        }
+
+        /* --- ĐỒNG HỒ ĐẾM TIẾN --- */
+        #timer-container {
+            text-align: center;
+            z-index: 10;
+            transition: all 0.8s ease;
+        }
+
+        .label {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .clock {
+            display: flex;
+            gap: 15px;
+            font-size: 5rem;
+            font-weight: 700;
+        }
+
+        .unit { display: flex; flex-direction: column; align-items: center; }
+        .unit span:last-child { font-size: 0.7rem; letter-spacing: 2px; margin-top: 5px; color: #888; }
+
+        .last-second {
+            color: #ff4d4d;
+            transform: scale(1.1);
+            text-shadow: 0 0 25px rgba(255, 77, 77, 0.6);
+        }
+
+        /* --- THIỆP NẰM NGANG --- */
+        #card-wrapper {
+            display: none;
+            perspective: 2000px;
+            z-index: 20;
+        }
+
+        .card {
+            width: 550px; /* Tăng chiều rộng */
+            height: 350px; /* Giảm chiều cao */
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        /* Lật theo trục ngang hoặc dọc tùy ý, ở đây giữ lật cánh cửa */
+        .card.open { transform: rotateY(-160deg); }
+
+        .face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            background: var(--paper);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Mặt trước */
+        .front {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .leaf-img {
+            width: 50px;
+            margin-bottom: 15px;
+            filter: sepia(1);
+        }
+
+        .front h2 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 3.5rem; color: var(--ink); 
+            margin: 0; line-height: 1;
+        }
+
+        /* Mặt trong */
+        .inside {
+            transform: rotateY(180deg);
+            display: flex; /* Chia đôi thiệp: 1 bên ảnh, 1 bên chữ */
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            color: var(--ink);
+        }
+
+        /* Khung ảnh bên trong */
+        .photo-box {
+            flex: 1;
+            height: 90%;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transform: rotate(-2deg); /* Hiệu ứng ảnh dán hơi lệch cho tự nhiên */
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Giúp ảnh không bị méo */
+        }
+
+        .content-box {
+            flex: 1.2;
+            padding-left: 25px;
+            text-align: left;
+        }
+
+        .content-box h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #8b4513;
+            margin: 0 0 10px 0;
+        }
+
+        #wish {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .btn-open {
+            margin-top: 30px;
+            padding: 8px 20px;
+            background: transparent;
+            border: 1.5px solid var(--ink);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .card { width: 350px; height: 450px; }
+            .inside { flex-direction: column; }
+            .photo-box { width: 100%; height: 200px; transform: none; }
+            .content-box { padding-left: 0; padding-top: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="timer-container">
+        <div class="label">Đếm ngược thời gian</div>
+        <div class="clock">
+            <div class="unit"><span>23</span><span>Hrs</span></div>
+            <div class="unit"><span>:</span></div>
+            <div class="unit"><span>59</span><span>Min</span></div>
+            <div class="unit"><span>:</span></div>
+            <div class="unit"><span id="sec">55</span><span>Sec</span></div>
+        </div>
+    </div>
+
+    <div id="card-wrapper">
+        <div class="card" id="main-card" onclick="handleCardClick()">
+            <div class="face front">
+                <img src="https://cdn-icons-png.flaticon.com/512/892/892917.png" class="leaf-img" alt="leaf">
+                <h2>Think Of You</h2>
+                <p style="color:var(--ink); letter-spacing: 3px; font-size: 0.8rem;">HAPPY BIRTHDAY</p>
+                <button class="btn-open">MỞ THIỆP ✨</button>
+            </div>
+            
+            <div class="face inside">
+                <div class="photo-box">
+                    <img src="https://images.unsplash.com/photo-1530103862676-fa8c91bbe17d?q=80&w=1000&auto=format&fit=crop" alt="Birthday Photo">
+                </div>
+                <div class="content-box">
+                    <h1>Happy Birthday!</h1>
+                    <div id="wish"></div>
+                    <p style="margin-top: 15px; color: var(--gold); font-size: 1.2rem;">🎂✨🎁</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        let currentSec = 55;
+        const secDisplay = document.getElementById('sec');
+        const timerContainer = document.getElementById('timer-container');
+
+        const countdown = setInterval(() => {
+            currentSec++;
+            if (currentSec <= 59) {
+                secDisplay.innerText = currentSec;
+                if (currentSec === 59) {
+                    secDisplay.parentElement.classList.add('last-second');
+                }
+            } else {
+                clearInterval(countdown);
+                triggerBirthday();
+            }
+        }, 1000);
+
+        function triggerBirthday() {
+            document.querySelectorAll('.clock span:first-child').forEach(el => el.innerText = "00");
+            document.querySelector('.label').innerText = "CHÚC MỪNG SINH NHẬT!";
+            
+            setTimeout(() => {
+                timerContainer.style.opacity = '0';
+                timerContainer.style.transform = 'scale(1.2)';
+                
+                setTimeout(() => {
+                    timerContainer.style.display = 'none';
+                    document.getElementById('card-wrapper').style.display = 'block';
+                    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                }, 800);
+            }, 1000);
+        }
+
+        let opened = false;
+        function handleCardClick() {
+            if (opened) return;
+            opened = true;
+            
+            document.getElementById('main-card').classList.add('open');
+            document.getElementById('audio').play().catch(e => console.log("Audio play deferred"));
+            
+            // Pháo hoa liên tục
+            const end = Date.now() + (10 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#d4af37', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#d4af37', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            // Gõ chữ
+            const text = "Chúc mừng sinh nhật Nguyễn Đăng Khoa! Chúc ngkhoa tuổi mới luôn mạnh khỏe,học giỏi, tất cả ước mơ thành sự thật và hạnh phúc,thành công rực rỡ trên con đường mình chọn.";
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    document.getElementById('wish').innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            setTimeout(type, 1000);
+        }
+    </script>
+</body>
+</html>
