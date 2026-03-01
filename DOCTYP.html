@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khoảnh khắc đặc biệt ✨</title>
+    <title>Sự kiện đặc biệt của Đăng Khoa ✨</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
     
     <style>
@@ -61,15 +61,14 @@
         }
 
         .card {
-            width: 550px; /* Tăng chiều rộng */
-            height: 350px; /* Giảm chiều cao */
+            width: 550px;
+            height: 350px;
             position: relative;
             transform-style: preserve-3d;
             transition: transform 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
         }
 
-        /* Lật theo trục ngang hoặc dọc tùy ý, ở đây giữ lật cánh cửa */
         .card.open { transform: rotateY(-160deg); }
 
         .face {
@@ -82,7 +81,6 @@
             overflow: hidden;
         }
 
-        /* Mặt trước */
         .front {
             display: flex;
             flex-direction: column;
@@ -103,30 +101,28 @@
             margin: 0; line-height: 1;
         }
 
-        /* Mặt trong */
         .inside {
             transform: rotateY(180deg);
-            display: flex; /* Chia đôi thiệp: 1 bên ảnh, 1 bên chữ */
+            display: flex;
             align-items: center;
             padding: 20px;
             box-sizing: border-box;
             color: var(--ink);
         }
 
-        /* Khung ảnh bên trong */
         .photo-box {
             flex: 1;
             height: 90%;
             border: 8px solid white;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             overflow: hidden;
-            transform: rotate(-2deg); /* Hiệu ứng ảnh dán hơi lệch cho tự nhiên */
+            transform: rotate(-2deg);
         }
 
         .photo-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Giúp ảnh không bị méo */
+            object-fit: cover;
         }
 
         .content-box {
@@ -158,7 +154,6 @@
             cursor: pointer;
         }
 
-        /* Mobile Responsive */
         @media (max-width: 600px) {
             .card { width: 350px; height: 450px; }
             .inside { flex-direction: column; }
@@ -191,7 +186,7 @@
             
             <div class="face inside">
                 <div class="photo-box">
-                    <img src="https://images.unsplash.com/photo-1530103862676-fa8c91bbe17d?q=80&w=1000&auto=format&fit=crop" alt="Birthday Photo">
+                    <img src="https://i.ibb.co/Z1cSv6kL/photo-jpg.jpg" alt="Đăng Khoa's Photo">
                 </div>
                 <div class="content-box">
                     <h1>Happy Birthday!</h1>
@@ -248,9 +243,9 @@
             opened = true;
             
             document.getElementById('main-card').classList.add('open');
-            document.getElementById('audio').play().catch(e => console.log("Audio play deferred"));
+            document.getElementById('audio').play().catch(e => console.log("Yêu cầu tương tác để phát nhạc"));
             
-            // Pháo hoa liên tục
+            // Pháo hoa confetti rực rỡ
             const end = Date.now() + (10 * 1000);
             (function frame() {
                 confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#d4af37', '#ffffff'] });
@@ -258,8 +253,8 @@
                 if (Date.now() < end) requestAnimationFrame(frame);
             }());
 
-            // Gõ chữ
-            const text = "Chúc mừng sinh nhật Nguyễn Đăng Khoa! Chúc ngkhoa tuổi mới luôn mạnh khỏe,học giỏi, tất cả ước mơ thành sự thật và hạnh phúc,thành công rực rỡ trên con đường mình chọn.";
+            // Hiệu ứng gõ chữ lời chúc
+            const text = "Chúc mừng sinh nhật Nguyễn Đăng Khoa! Chúc Đăng Khoa tuổi mới luôn mạnh khỏe, học giỏi, tất cả ước mơ thành sự thật và luôn hạnh phúc, thành công rực rỡ trên con đường mình đã chọn. ";
             let i = 0;
             function type() {
                 if (i < text.length) {
